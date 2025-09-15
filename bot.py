@@ -28,7 +28,7 @@ async def on_ready():
 
 @bot.event
 async def on_member_join(member):
-    await member.send(f"Welcome to Zachs Plex Request, {member.name}!")
+    await member.send(f"Welcome to Zachs Movie Talk, {member.name}!")
 
 @bot.event
 async def on_message(message):
@@ -37,10 +37,6 @@ async def on_message(message):
 
     if "cinema" in message.content.lower(): 
         await message.channel.send(file=discord.File('imgs/absolute_cinema.png'))
-   
-    if "good boy" in message.content.lower():
-        for i in range(3):
-            await message.channel.send("thank you")
 
     await bot.process_commands(message)
 
@@ -78,7 +74,6 @@ async def request_movie(ctx, *, movie_name: str = None):
     if not movie_name:
         return await ctx.send("Usage: '!request (movie name)'")
 
-    # Grab optional 4-digit year at the end or in parentheses
     m = re.match(r"^(?P<title>.+?)\s*(?:\((?P<y1>\d{4})\)|\s+(?P<y2>\d{4}))?$", movie_name.strip())
     title = (m.group("title") if m else movie_name).strip()
     year  = m.group("y1") or (m.group("y2") if m else None)
@@ -120,6 +115,7 @@ async def added_movies(ctx):
     await channel.send("test")
 
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
+
 
 
 
